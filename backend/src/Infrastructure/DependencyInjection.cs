@@ -7,7 +7,6 @@ using ThaiBevAssignment.Infrastructure.Data.Interceptors;
 using Microsoft.EntityFrameworkCore;
 
 
-
 namespace Microsoft.Extensions.DependencyInjection;
 
 public static class DependencyInjection
