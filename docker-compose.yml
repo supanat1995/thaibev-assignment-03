@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # ---------------------------------
+  # 1. Backend Service (.NET API)
+  # ---------------------------------
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dotnet-backend
+    ports:
+      - "5000:8080"  # Map port เครื่อง (5000) ไปหา port container (8080)
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=MyDb;User=sa;Password=Your_Strong_Password123;TrustServerCertificate=True;
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  # ---------------------------------
+  # 2. Frontend Service (Angular)
+  # ---------------------------------
+  client:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: angular-client
+    ports:
+      - "4200:80"   # หากใช้ Nginx ใน Dockerfile จะเป็น port 80
+    depends_on:
+      - api
+    networks:
+      - app-network
+
+  # ---------------------------------
+  # 3. Database (SQL Server - Optional)
+  # ---------------------------------
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-server-db
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Your_Strong_Password123
+    ports:
+      - "1433:1433"
+    networks:
+      - app-network
+    volumes:
+      - db-data:/var/opt/mssql
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:

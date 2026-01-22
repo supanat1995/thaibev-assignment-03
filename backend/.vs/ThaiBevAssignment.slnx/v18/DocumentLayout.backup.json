@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CEE3AE16-28A7-4593-9C49-D927890335F3}|src\\Application\\Application.csproj|c:\\workspace\\thaibev-assignment-03\\backend\\src\\application\\todoitems\\queries\\gettodoitemswithpagination\\gettodoitemswithpaginationqueryvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CEE3AE16-28A7-4593-9C49-D927890335F3}|src\\Application\\Application.csproj|solutionrelative:src\\application\\todoitems\\queries\\gettodoitemswithpagination\\gettodoitemswithpaginationqueryvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CEE3AE16-28A7-4593-9C49-D927890335F3}|src\\Application\\Application.csproj|c:\\workspace\\thaibev-assignment-03\\backend\\src\\application\\todoitems\\queries\\gettodoitemswithpagination\\gettodoitemswithpagination.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CEE3AE16-28A7-4593-9C49-D927890335F3}|src\\Application\\Application.csproj|solutionrelative:src\\application\\todoitems\\queries\\gettodoitemswithpagination\\gettodoitemswithpagination.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E964E69F-BC48-4B05-9DA0-CB28EDAE0016}|src\\WebAPI\\WebAPI.csproj|c:\\workspace\\thaibev-assignment-03\\backend\\src\\webapi\\endpoints\\todoitems.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E964E69F-BC48-4B05-9DA0-CB28EDAE0016}|src\\WebAPI\\WebAPI.csproj|solutionrelative:src\\webapi\\endpoints\\todoitems.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GetTodoItemsWithPaginationQueryValidator.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPaginationQueryValidator.cs",
+              "RelativeDocumentMoniker": "src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPaginationQueryValidator.cs",
+              "ToolTip": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPaginationQueryValidator.cs",
+              "RelativeToolTip": "src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPaginationQueryValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T18:40:51.883Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GetTodoItemsWithPagination.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPagination.cs",
+              "RelativeDocumentMoniker": "src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPagination.cs",
+              "ToolTip": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPagination.cs",
+              "RelativeToolTip": "src\\Application\\TodoItems\\Queries\\GetTodoItemsWithPagination\\GetTodoItemsWithPagination.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T18:37:32.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TodoItems.cs",
+              "DocumentMoniker": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\WebAPI\\Endpoints\\TodoItems.cs",
+              "RelativeDocumentMoniker": "src\\WebAPI\\Endpoints\\TodoItems.cs",
+              "ToolTip": "C:\\WorkSpace\\thaibev-assignment-03\\backend\\src\\WebAPI\\Endpoints\\TodoItems.cs",
+              "RelativeToolTip": "src\\WebAPI\\Endpoints\\TodoItems.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T18:37:15.251Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
