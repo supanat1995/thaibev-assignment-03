@@ -1,7 +1,14 @@
 # thaibev-assignment-03
 
 
-โปรเจกต์นี้เป็นตัวอย่าง Web Application สำหรับอนุมัติ / ไม่อนุมัติรายการ (Approve / Reject)
+โปรเจกต์นี้เป็นตัวอย่าง Web Application สำหรับอนุมัติ / ไม่อนุมัติรายการ (Approve / Reject)<br>
+> ⚠️ **Note**
+> 
+> ในระบบจริง (Production) ไม่ควร hard-code หรือ commit Connection String ลงใน source code  
+> ควรจัดเก็บไว้ในที่ปลอดภัย เช่น Environment Variables, Secret Manager หรือ Key Vault  
+> 
+> สำหรับโปรเจกต์นี้ การกำหนด Connection String ไว้ในไฟล์ configuration  
+> เป็นไปเพื่อความสะดวกในการทดสอบและประเมินผล (Assignment purpose only)
 
 ## 🚀 How to Run the Project
 ```bash
