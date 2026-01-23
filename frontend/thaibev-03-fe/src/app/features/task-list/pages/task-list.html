@@ -23,7 +23,7 @@
               <label>
                 <input
                   type="checkbox"
-                  class="checkbox checkbox-sm border-white bg-white"
+                  class="checkbox checkbox-md checkbox-square border-white bg-white"
                   [checked]="isAllPendingSelected()"
                   (change)="toggleSelectAllPending($event)" />
               </label>
@@ -44,7 +44,7 @@
               <label>
                 <input
                   type="checkbox"
-                  class="checkbox checkbox-sm"
+                  class="checkbox checkbox-md checkbox-square"
                   [checked]="item.selected"
                   [disabled]="item.taskStatusId !== 1"
                   (change)="toggleOne(item.taskId, $event)" />
