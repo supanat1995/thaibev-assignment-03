@@ -35,12 +35,8 @@ public class ApplicationDbContextInitialiser
     {
         try
         {
-            // ถ้าเป็น SQLite dev แบบง่าย: สร้าง DB ถ้ายังไม่มี
+            await _context.Database.EnsureDeletedAsync();
             await _context.Database.EnsureCreatedAsync();
-
-            // แนะนำ: อย่าใช้ EnsureDeleted ในโปรด เดี๋ยวข้อมูลหาย
-            // await _context.Database.EnsureDeletedAsync();
-            // await _context.Database.EnsureCreatedAsync();
         }
         catch (Exception ex)
         {
@@ -53,20 +49,47 @@ public class ApplicationDbContextInitialiser
     {
         try
         {
-            if (!_context.TodoLists.Any())
-            {
-                _context.TodoLists.Add(new TodoList
-                {
-                    Title = "Todo List",
-                    Items =
-                    {
-                        new TodoItem { Title = "Make a todo list 📃" },
-                        new TodoItem { Title = "Check off the first item ✅" },
-                        new TodoItem { Title = "Realise you've already done two things on the list! 🤯"},
-                        new TodoItem { Title = "Reward yourself with a nice, long nap 🏆" },
-                    }
-                });
+            await TrySeedAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "An error occurred while seeding the database.");
+            throw;
+        }
+    }
 
+    public async Task TrySeedAsync()
+    {
+        try
+        {
+            if ( !_context.TaskListStatuses.Any())
+            {
+                _context.TaskListStatuses.AddRange(
+                    new TaskListStatus { TaskStatusId = 1, TaskStatusDes = "รออนุมัติ" },
+                    new TaskListStatus { TaskStatusId = 2, TaskStatusDes = "อนุมัติ" },
+                    new TaskListStatus { TaskStatusId = 3, TaskStatusDes = "ไม่อนุมัติ" }
+                );
+
+                await _context.SaveChangesAsync();
+            }
+
+            if ( !_context.TaskLists.Any())
+            {
+                var tasks = new List<TaskList>
+                {
+                    new TaskList { TaskName = "รายการที่ 1",  Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 2",  Reason = "xxxxx", TaskStatusId = 2 },
+                    new TaskList { TaskName = "รายการที่ 3",  Reason = "xxxxx", TaskStatusId = 3 },
+                    new TaskList { TaskName = "รายการที่ 4",  Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 5",  Reason = "xxxxx", TaskStatusId = 2 },
+                    new TaskList { TaskName = "รายการที่ 6",  Reason = "xxxxx", TaskStatusId = 3 },
+                    new TaskList { TaskName = "รายการที่ 7",  Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 8",  Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 9",  Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 10", Reason = "xxxxx", TaskStatusId = 1 },
+                };
+
+                _context.TaskLists.AddRange(tasks);
                 await _context.SaveChangesAsync();
             }
         }

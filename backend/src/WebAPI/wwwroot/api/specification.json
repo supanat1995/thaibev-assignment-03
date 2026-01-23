@@ -6,31 +6,58 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/TodoItems": {
+    "/api/TaskLists": {
       "get": {
         "tags": [
-          "TodoItems"
+          "TaskLists"
         ],
-        "operationId": "GetTodoItemsWithPagination",
-        "parameters": [
-          {
-            "name": "ListId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "x-position": 1
-          }
-        ],
+        "operationId": "GetTaskLists",
         "responses": {
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetTaskListDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "TaskLists"
+        ],
+        "operationId": "UpdateTaskLists",
+        "requestBody": {
+          "x-name": "command",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskListsCommand"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 }
               }
             }
@@ -39,5 +66,60 @@
       }
     }
   },
-  "components": {}
+  "components": {
+    "schemas": {
+      "GetTaskListDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskName": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "taskStatusId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskStatus": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateTaskListsCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "taskItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateTaskListItemDto"
+            }
+          }
+        }
+      },
+      "UpdateTaskListItemDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "taskId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskStatusId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    }
+  }
 }
