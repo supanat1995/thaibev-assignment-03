@@ -4,9 +4,9 @@ namespace ThaiBevAssignment.Application.Common.Interfaces;
 
 public interface IApplicationDbContext
 {
-    DbSet<TodoList> TodoLists { get; }
+    DbSet<TaskList> TaskLists { get; }
 
-    DbSet<TodoItem> TodoItems { get; }
+    DbSet<TaskListStatus> TaskListStatuses { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
