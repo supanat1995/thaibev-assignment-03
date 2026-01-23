@@ -8,7 +8,7 @@ public class GetTaskListDto
 {
     public int TaskId { get; set; }
     public string? TaskName { get; set; }
-    public string? Reason { get; set; }
+    public string? RequestReason { get; set; }
     public int TaskStatusId { get; set; }     
     public string? TaskStatus { get; set; }
 

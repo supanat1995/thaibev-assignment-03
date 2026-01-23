@@ -36,6 +36,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  
+  fe:
+    build:
+      context: ./frontend/thaibev-03-fe
+      dockerfile: Dockerfile
+    image: thaibev-fe:dev
+    container_name: thaibev-fe
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
 
 volumes:
   mssql_data:

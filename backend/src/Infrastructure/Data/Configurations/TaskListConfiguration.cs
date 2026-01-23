@@ -18,7 +18,10 @@ public class TaskListConfiguration : IEntityTypeConfiguration<TaskList>
         builder.Property(x => x.TaskName)
                .HasMaxLength(200);
 
-        builder.Property(x => x.Reason)
+        builder.Property(x => x.RequestReason)
+               .HasMaxLength(500);
+
+        builder.Property(x => x.Justification)
                .HasMaxLength(500);
 
         builder.HasOne(x => x.TaskStatus)
