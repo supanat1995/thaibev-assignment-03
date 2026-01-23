@@ -4,13 +4,8 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
-# copy everything (กันพลาด path)
 COPY . .
 
-# เช็ค path (debug ชั่วคราว – ถ้ายังพัง)
-# RUN ls -R src
-
-# restore + publish จาก WebAPI.csproj
 RUN dotnet restore src/WebAPI/WebAPI.csproj
 RUN dotnet publish src/WebAPI/WebAPI.csproj -c Release -o /app/publish /p:UseAppHost=false
 
