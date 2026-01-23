@@ -10,6 +10,7 @@ namespace ThaiBevAssignment.Application.TaskLists.Commands.UpdateTaskLists;
 public record UpdateTaskListsCommand : IRequest<Result>
 {
     public List<UpdateTaskListItemDto> TaskItems { get; init; } = new();
+    public string? Justification { get; init; }
 }
 
 public class UpdateTaskListsCommandHandler : IRequestHandler<UpdateTaskListsCommand, Result>
@@ -36,7 +37,10 @@ public class UpdateTaskListsCommandHandler : IRequestHandler<UpdateTaskListsComm
 
         foreach (var item in request.TaskItems)
         {
-            taskMap[item.TaskId].TaskStatusId = item.TaskStatusId;
+            var task = taskMap[item.TaskId];
+
+            task.TaskStatusId = item.TaskStatusId;
+            task.Justification = request.Justification;
         }
 
         await _context.SaveChangesAsync(cancellationToken);

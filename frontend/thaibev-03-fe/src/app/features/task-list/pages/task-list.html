@@ -1,0 +1,164 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+  <div class="container mx-auto p-6">
+
+    <!-- Action buttons -->
+    <div class="flex gap-2 mb-4 items-center">
+      <button (click)="openApproveModal()" class="btn btn-success text-white btn-md">
+        อนุมัติ
+      </button>
+
+      <button (click)="openRejectModal()" class="btn btn-error text-white btn-md">
+        ไม่อนุมัติ
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto border border-gray-300 rounded-lg shadow-sm bg-white">
+      <table class="table w-full">
+
+        <!-- Header -->
+        <thead class="bg-blue-600 text-white text-center">
+          <tr>
+            <th class="w-16 border-r border-blue-400">
+              <label>
+                <input
+                  type="checkbox"
+                  class="checkbox checkbox-sm border-white bg-white"
+                  [checked]="isAllPendingSelected()"
+                  (change)="toggleSelectAllPending($event)" />
+              </label>
+            </th>
+
+            <th class="border-r border-blue-400 text-left">รายการ</th>
+            <th class="border-r border-blue-400">เหตุผล</th>
+            <th>สถานะเอกสาร</th>
+          </tr>
+        </thead>
+
+        <!-- Body -->
+        <tbody>
+          <tr *ngFor="let item of tasks()" class="hover text-center border-b border-gray-200">
+
+            <!-- Checkbox -->
+            <td class="border-r border-gray-200">
+              <label>
+                <input
+                  type="checkbox"
+                  class="checkbox checkbox-sm"
+                  [checked]="item.selected"
+                  [disabled]="item.taskStatusId !== 1"
+                  (change)="toggleOne(item.taskId, $event)" />
+              </label>
+            </td>
+
+            <!-- Task name -->
+            <td class="text-left border-r border-gray-200">
+              {{ item.taskName }}
+            </td>
+
+            <!-- Reason -->
+            <td class="border-r border-gray-200">
+              {{ item.requestReason || '-' }}
+            </td>
+
+            <!-- Status -->
+            <td>
+              <div
+                class="badge badge-md text-white"
+                [ngClass]="{
+                  'badge-warning': item.taskStatusId === 1,
+                  'badge-success': item.taskStatusId === 2,
+                  'badge-error': item.taskStatusId === 3
+                }">
+                {{ item.taskStatus }}
+              </div>
+            </td>
+
+          </tr>
+
+          <!-- No data -->
+          <tr *ngIf="tasks().length === 0">
+            <td colspan="4" class="text-center py-6 text-gray-500">
+              ไม่พบข้อมูล
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Approve Modal ================= -->
+<dialog #approveModal class="modal">
+  <div class="modal-box p-0 max-w-3xl rounded-lg overflow-hidden">
+
+    <div class="bg-[#4a6fa5] text-white py-3 px-4 font-bold text-lg">
+      ยืนยันการอนุมัติ
+    </div>
+
+    <div class="p-6 flex gap-4">
+      <label class="font-bold pt-2 text-gray-700 whitespace-nowrap">
+        เหตุผล :
+      </label>
+
+      <textarea
+        class="textarea textarea-bordered w-full h-32 border-gray-400 rounded-none"
+        [ngModel]="inputjustification()"
+        (ngModelChange)="inputjustification.set($event)">
+      </textarea>
+    </div>
+
+    <div class="flex justify-end gap-3 p-4 pt-0 pb-6">
+      <button
+        (click)="confirmApprove()"
+        class="btn bg-[#3b5998] hover:bg-[#2d4373] text-white w-28 rounded">
+        อนุมัติ
+      </button>
+
+      <button
+        type="button"
+        (click)="approveModal.close()"
+        class="btn bg-[#e84118] hover:bg-[#c23616] text-white w-28 rounded">
+        ยกเลิก
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================= Reject Modal ================= -->
+<dialog #rejectModal class="modal">
+  <div class="modal-box p-0 max-w-3xl rounded-lg overflow-hidden">
+
+    <div class="bg-[#4a6fa5] text-white py-3 px-4 font-bold text-lg">
+      ยืนยันการไม่อนุมัติ
+    </div>
+
+    <div class="p-6 flex gap-4">
+      <label class="font-bold pt-2 text-gray-700 whitespace-nowrap">
+        เหตุผล :
+      </label>
+
+      <textarea
+        class="textarea textarea-bordered w-full h-32 border-gray-400 rounded-none"
+        [ngModel]="inputjustification()"
+        (ngModelChange)="inputjustification.set($event)">
+      </textarea>
+    </div>
+
+    <div class="flex justify-end gap-3 p-4 pt-0 pb-6">
+      <button
+        (click)="confirmReject()"
+        class="btn bg-[#3b5998] hover:bg-[#2d4373] text-white w-28 rounded">
+        ไม่อนุมัติ
+      </button>
+
+      <button
+        type="button"
+        (click)="rejectModal.close()"
+        class="btn bg-[#e84118] hover:bg-[#c23616] text-white w-28 rounded">
+        ยกเลิก
+      </button>
+    </div>
+  </div>
+</dialog>

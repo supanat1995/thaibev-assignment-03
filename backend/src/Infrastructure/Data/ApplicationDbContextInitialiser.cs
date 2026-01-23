@@ -77,16 +77,16 @@ public class ApplicationDbContextInitialiser
             {
                 var tasks = new List<TaskList>
                 {
-                    new TaskList { TaskName = "รายการที่ 1",  Reason = "xxxxx", TaskStatusId = 1 },
-                    new TaskList { TaskName = "รายการที่ 2",  Reason = "xxxxx", TaskStatusId = 2 },
-                    new TaskList { TaskName = "รายการที่ 3",  Reason = "xxxxx", TaskStatusId = 3 },
-                    new TaskList { TaskName = "รายการที่ 4",  Reason = "xxxxx", TaskStatusId = 1 },
-                    new TaskList { TaskName = "รายการที่ 5",  Reason = "xxxxx", TaskStatusId = 2 },
-                    new TaskList { TaskName = "รายการที่ 6",  Reason = "xxxxx", TaskStatusId = 3 },
-                    new TaskList { TaskName = "รายการที่ 7",  Reason = "xxxxx", TaskStatusId = 1 },
-                    new TaskList { TaskName = "รายการที่ 8",  Reason = "xxxxx", TaskStatusId = 1 },
-                    new TaskList { TaskName = "รายการที่ 9",  Reason = "xxxxx", TaskStatusId = 1 },
-                    new TaskList { TaskName = "รายการที่ 10", Reason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 1",  RequestReason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 2",  RequestReason = "xxxxx", TaskStatusId = 2, Justification = "อนุมัติ" },
+                    new TaskList { TaskName = "รายการที่ 3",  RequestReason = "xxxxx", TaskStatusId = 3, Justification = "ไม่อนุมัติ" },
+                    new TaskList { TaskName = "รายการที่ 4",  RequestReason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 5",  RequestReason = "xxxxx", TaskStatusId = 2, Justification = "อนุมัติ" },
+                    new TaskList { TaskName = "รายการที่ 6",  RequestReason = "xxxxx", TaskStatusId = 3, Justification = "ไม่อนุมัติ" },
+                    new TaskList { TaskName = "รายการที่ 7",  RequestReason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 8",  RequestReason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 9",  RequestReason = "xxxxx", TaskStatusId = 1 },
+                    new TaskList { TaskName = "รายการที่ 10", RequestReason = "xxxxx", TaskStatusId = 1 },
                 };
 
                 _context.TaskLists.AddRange(tasks);

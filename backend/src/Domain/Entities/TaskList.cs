@@ -7,9 +7,11 @@ public class TaskList : BaseAuditableEntity
 
     public string? TaskName { get; set; }
 
-    public string? Reason { get; set; }
+    public string? RequestReason { get; set; }
 
     public int TaskStatusId { get; set; }
+
+    public string? Justification { get; set; }
 
     public TaskListStatus? TaskStatus { get; set; }
 }

@@ -80,7 +80,7 @@
             "type": "string",
             "nullable": true
           },
-          "reason": {
+          "requestReason": {
             "type": "string",
             "nullable": true
           },
@@ -103,6 +103,10 @@
             "items": {
               "$ref": "#/components/schemas/UpdateTaskListItemDto"
             }
+          },
+          "justification": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
